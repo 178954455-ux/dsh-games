@@ -1,0 +1,16 @@
+{
+  "tool": "dsh-game-studio",
+  "version": 1,
+  "games": {
+    "crane-guardian": {
+      "title": "鹤隐林间",
+      "source": "e673ce955e7b006d",
+      "publishedAt": "2026-12-14T16:02:47.043Z",
+      "buildId": "72921f5e254a",
+      "dimension": "3d",
+      "orientation": "landscape",
+      "cover": "crane-guardian/cover.jpg"
+    }
+  },
+  "wall": null
+}
