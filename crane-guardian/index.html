@@ -5938,13 +5938,13 @@ void main() {
     '#ui{position:fixed;inset:0;pointer-events:none;z-index:5;user-select:none;-webkit-user-select:none;opacity:0;transition:opacity .35s ease;}',
     '#ui.on{opacity:1;}',
     '.panel{background:rgba(7,24,31,.72);border:1px solid rgba(215,238,235,.18);box-shadow:0 8px 28px rgba(4,16,22,.28);}',
-    '#topLeft{position:absolute;left:clamp(14px,2.4vmin,28px);top:clamp(14px,2.4vmin,26px);display:flex;flex-direction:column;gap:8px;align-items:flex-start;}',
+    '#topLeft{position:absolute;left:calc(clamp(14px,2.4vmin,28px) + env(safe-area-inset-left,0px));top:calc(clamp(14px,2.4vmin,26px) + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:8px;align-items:flex-start;}',
     '#hearts{display:flex;gap:5px;padding:8px 13px 7px;border-radius:999px;font-size:clamp(18px,3.2vmin,30px);line-height:1;letter-spacing:1px;text-shadow:0 2px 8px rgba(255,50,50,.35);}',
     '.hrt{color:var(--coral);transition:color .2s,opacity .2s,transform .2s;display:inline-block;}',
     '.hrt.empty{color:rgba(255,248,231,.18);text-shadow:none;transform:scale(.82);}',
     '#objective{padding:7px 12px;border-radius:999px;font-size:clamp(11px,1.45vmin,14px);letter-spacing:.04em;color:rgba(255,248,231,.86);}',
     '#objective b{color:var(--gold);font-weight:700;}',
-    '#weatherBtn{position:absolute;right:clamp(14px,2.4vmin,28px);top:clamp(14px,2.4vmin,26px);display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;border:1px solid rgba(215,238,235,.2);background:rgba(6,25,33,.82);color:rgba(240,241,228,.88);font:inherit;font-size:clamp(11px,1.4vmin,14px);letter-spacing:.06em;cursor:pointer;pointer-events:auto;box-shadow:0 8px 28px rgba(3,15,21,.24);transition:background .2s,border-color .2s,transform .2s;}',
+    '#weatherBtn{position:absolute;right:calc(clamp(14px,2.4vmin,28px) + env(safe-area-inset-right,0px));top:calc(clamp(14px,2.4vmin,26px) + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;border:1px solid rgba(215,238,235,.2);background:rgba(6,25,33,.82);color:rgba(240,241,228,.88);font:inherit;font-size:clamp(11px,1.4vmin,14px);letter-spacing:.06em;cursor:pointer;pointer-events:auto;box-shadow:0 8px 28px rgba(3,15,21,.24);transition:background .2s,border-color .2s,transform .2s;}',
     '#weatherBtn:hover{background:rgba(41,61,54,.72);border-color:rgba(230,198,129,.5);transform:translateY(-1px);}',
     '#weatherBtn.disabled{opacity:.62;cursor:default;}',
     '#weatherBtn .wico{font-size:1.35em;line-height:1;color:var(--gold);min-width:1em;text-align:center;}',
@@ -5991,7 +5991,7 @@ void main() {
     '#bossReveal .eyebrow{font-size:clamp(9px,1.2vmin,11px);letter-spacing:.55em;color:#ffcf88;opacity:.9;padding-left:.55em;}',
     '#bossReveal .big{font-family:"Songti SC","STSong","SimSun",serif;font-size:clamp(38px,7.4vmin,80px);color:#fff2d1;letter-spacing:.24em;padding-left:.24em;text-shadow:0 4px 40px rgba(39,16,2,.55),0 0 50px rgba(255,168,65,.2);}',
     '#bossReveal .sub{margin-top:10px;font-size:clamp(11px,1.5vmin,14px);letter-spacing:.22em;color:rgba(255,240,206,.65);}',
-    '#touchAttack{position:fixed;right:clamp(18px,4vmin,44px);bottom:clamp(36px,8vmin,82px);width:84px;height:84px;border-radius:50%;border:1px solid rgba(255,229,157,.68);background:radial-gradient(circle at 41% 36%,rgba(255,249,220,.32),rgba(10,46,55,.82));color:#fff3d4;font-family:inherit;z-index:8;display:none;align-items:center;justify-content:center;flex-direction:column;gap:2px;box-shadow:0 10px 34px rgba(4,22,28,.34);touch-action:none;-webkit-user-select:none;user-select:none;}',
+    '#touchAttack{position:fixed;right:calc(clamp(18px,4vmin,44px) + env(safe-area-inset-right,0px));bottom:calc(clamp(36px,8vmin,82px) + env(safe-area-inset-bottom,0px));width:84px;height:84px;border-radius:50%;border:1px solid rgba(255,229,157,.68);background:radial-gradient(circle at 41% 36%,rgba(255,249,220,.32),rgba(10,46,55,.82));color:#fff3d4;font-family:inherit;z-index:8;display:none;align-items:center;justify-content:center;flex-direction:column;gap:2px;box-shadow:0 10px 34px rgba(4,22,28,.34);touch-action:none;-webkit-user-select:none;user-select:none;}',
     '@font-face{font-family:"MaShanZheng";src:url("' + BRUSH_FONT_SRC + '") format("truetype");font-display:swap;}',
     '#shout{position:fixed;left:50%;top:10.5vh;transform:translate(-50%,0) scale(1.45);transform-origin:50% 18%;z-index:15;opacity:0;pointer-events:none;transition:none;}',
     '#shout canvas{display:block;width:clamp(330px,60vmin,700px);height:auto;filter:drop-shadow(0 3px 8px rgba(0,0,0,.38));}',
@@ -5999,12 +5999,20 @@ void main() {
     '#shout.show{opacity:1;transform:translate(-50%,0) scale(1);animation:shoutSlam .17s steps(4,end) both;}',
     '#cineTop,#cineBottom{position:fixed;left:0;right:0;height:0;background:#020606;z-index:11;transition:height .35s ease;pointer-events:none;}',
     '#cineTop{top:0;} #cineBottom{bottom:0;} body.cinematic #cineTop,body.cinematic #cineBottom{height:8vh;}',
-    'body.cinematic #ui,body.cinematic #weatherBtn,body.cinematic #touchAttack,body.cinematic #toast{opacity:0!important;pointer-events:none;}',
+    'body.cinematic #ui,body.cinematic #weatherBtn,body.cinematic #touchAttack,body.cinematic #joystickBase,body.cinematic #toast{opacity:0!important;pointer-events:none;}',
     '#touchAttack .a{font-size:21px;font-weight:700;letter-spacing:.12em;line-height:1;}',
     '#touchAttack .b{font-size:9px;letter-spacing:.18em;opacity:.62;padding-left:.18em;}',
     '#touchAttack.charging{background:radial-gradient(circle at 41% 36%,rgba(255,239,173,.62),rgba(39,82,63,.8));box-shadow:0 0 34px rgba(255,216,122,.4);}',
-    '@media (hover:none),(pointer:coarse){#touchAttack{display:flex;-webkit-touch-callout:none;} #hint{bottom:108px;font-size:11px;}}',
-    '@media (max-aspect-ratio:4/3){#bossWrap{width:86vw;top:clamp(68px,18vmin,96px);}}'
+    '#joystickBase{position:fixed;left:calc(clamp(16px,4vmin,40px) + env(safe-area-inset-left,0px));bottom:calc(clamp(34px,8vmin,76px) + env(safe-area-inset-bottom,0px));width:clamp(112px,17vmax,136px);height:clamp(112px,17vmax,136px);border-radius:50%;border:1px solid rgba(255,229,157,.48);background:radial-gradient(circle at 42% 35%,rgba(255,246,210,.18),rgba(5,25,33,.6) 58%,rgba(5,22,30,.34) 100%);box-shadow:0 10px 34px rgba(4,22,28,.3),inset 0 0 30px rgba(255,214,128,.06);z-index:8;display:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;opacity:.94;transition:opacity .2s,box-shadow .2s;}',
+    '#joystickBase::before{content:"";position:absolute;inset:13%;border-radius:50%;border:1px dashed rgba(255,235,190,.24);}',
+    '#joystickBase::after{content:"移动";position:absolute;left:50%;bottom:7%;transform:translateX(-50%);font-size:9px;letter-spacing:.28em;padding-left:.28em;color:rgba(255,244,211,.5);pointer-events:none;}',
+    '#joystickKnob{position:absolute;left:50%;top:50%;width:43%;height:43%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 36% 31%,#fff7da 0%,#f0cf8b 36%,#c1914a 70%,#8c642d 100%);border:1px solid rgba(255,246,215,.82);box-shadow:0 4px 16px rgba(2,12,16,.4),0 0 22px rgba(255,204,105,.22);pointer-events:none;transition:box-shadow .15s;}',
+    '#joystickBase.active{opacity:1;box-shadow:0 10px 34px rgba(4,22,28,.3),0 0 32px rgba(255,209,122,.16),inset 0 0 34px rgba(255,214,128,.1);}',
+    '#joystickBase.active #joystickKnob{box-shadow:0 4px 18px rgba(2,12,16,.45),0 0 28px rgba(255,210,120,.4);}',
+    '@media (hover:none),(pointer:coarse){#touchAttack{display:flex;-webkit-touch-callout:none;}#joystickBase{display:block;-webkit-touch-callout:none;}#hint{bottom:calc(env(safe-area-inset-bottom,0px) + clamp(160px,25vmax,186px));font-size:10px;white-space:normal;max-width:calc(100vw - 32px);text-align:center;line-height:1.45;padding:6px 12px;}}',
+    '@media (max-aspect-ratio:4/3){#bossWrap{width:86vw;top:calc(clamp(68px,18vmin,96px) + env(safe-area-inset-top,0px));}}',
+    '@media (max-aspect-ratio:3/4){#screen{padding:16px 14px;}#screenTitle{font-size:clamp(46px,13.2vw,76px);}#screenDesc{font-size:12px;line-height:1.72;max-width:330px;}.goldRule{margin:14px auto 12px;width:min(260px,70%);}#screenControls{gap:8px;margin-top:16px;max-width:340px;}.ctrl{min-width:0;flex:1 1 148px;padding:9px 10px;}#startBtn{margin-top:18px;padding:10px 30px;font-size:13px;}#screenFoot{margin-top:12px;font-size:9px;line-height:1.5;}#bossWrap{width:88vw;}#hint{font-size:10px;}}',
+    '@media (orientation:landscape) and (max-height:520px){#screen{padding:10px 22px;}.kicker{display:none;}#screenTitle{font-size:clamp(38px,14.5vh,68px);margin-top:2px;}.goldRule{margin:8px auto 7px;width:min(280px,45%);}#screenDesc{font-size:11px;line-height:1.5;max-width:640px;max-height:3.1em;overflow:hidden;}#screenControls{margin-top:12px;gap:10px;}.ctrl{min-width:118px;padding:8px 12px;}.ctrl .key{font-size:11px;}.ctrl .what{font-size:9px;}#startBtn{margin-top:12px;padding:9px 32px;font-size:12px;}#screenFoot{margin-top:9px;font-size:9px;}#bossWrap{top:calc(8px + env(safe-area-inset-top,0px));width:min(50vw,520px);}#hint{font-size:9.5px;}#weatherBtn{top:calc(50px + env(safe-area-inset-top,0px));}}'
   ].join('\n');
   document.head.appendChild(css);
 
@@ -6118,6 +6126,13 @@ void main() {
   touchAttack.id = 'touchAttack';
   touchAttack.innerHTML = '<span class="a">镖</span><span class="b">长按蓄力</span>';
   document.body.appendChild(touchAttack);
+  var joystickBase = document.createElement('div');
+  joystickBase.id = 'joystickBase';
+  joystickBase.setAttribute('aria-label', '移动摇杆');
+  joystickBase.style.visibility = 'hidden';
+  joystickBase.innerHTML = '<div id="joystickKnob"></div>';
+  document.body.appendChild(joystickBase);
+  var joystickKnob = document.getElementById('joystickKnob');
   var shoutEl = div('', document.body);
   shoutEl.id = 'shout';
   var shoutCanvas = document.createElement('canvas');
@@ -6136,7 +6151,7 @@ void main() {
   var isCoarse = false;
   try { isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches; } catch (e) { isCoarse = false; }
   var controlData = isCoarse
-    ? [['轻触地面', '行走 / 闪避'], ['右下 · 镖', '单点掷镖，长按蓄力'], ['穿过木桥', '林深处有巨眼']]
+    ? [['左下摇杆', '控制行走方向'], ['右下 · 镖', '单点掷镖，长按蓄力'], ['穿过木桥', '林深处有巨眼']]
     : [['左键地面', '仙鹤会走过去'], ['右键', '左翅挥出白玉飞镖'], ['长按右键', '蓄力 · 4米范围三倍威力'], ['Boss 战', '左键闪避巨眼的火力']];
   function setControls(data) {
     controlsEl.innerHTML = '';
@@ -6160,7 +6175,7 @@ void main() {
       titleH.innerHTML = '鹤隐<span class="thin">林间</span>';
       screenDesc.textContent = '雾林、旧木桥与茅草村舍之间，一只戴斗笠的仙鹤守着这条古道。气候在光和雨之间流转，而桥那头的林深处，有一只不肯闭上的巨眼。';
       startBtn.textContent = '踏 入 林 间';
-      screenFoot.textContent = isCoarse ? '720m × 720m 雾林 · 轻触地面行走 · 右下掷镖 · 右上角切换天气' : '720m × 720m 雾林 · 左键行走 · 右键掷镖 · 右上角切换天气';
+      screenFoot.textContent = isCoarse ? '720m × 720m 雾林 · 左下摇杆行走 · 右下掷镖 · 右上角切换天气' : '720m × 720m 雾林 · 左键行走 · 右键掷镖 · 右上角切换天气';
       screenDesc.style.marginTop = '0';
     } else if (win) {
       kicker.textContent = '封 印 达 成';
@@ -6178,6 +6193,8 @@ void main() {
     titleH.style.fontSize = mode === 'title' ? '' : 'clamp(46px,8.8vmin,96px)';
     setHudVisible(false);
     touchAttack.style.visibility = 'hidden';
+    joystickBase.style.visibility = 'hidden';
+    resetJoystick();
   }
   function hideScreen() { screen.classList.add('hide'); setTimeout(function () { if (screen.classList.contains('hide')) screen.style.display = 'none'; }, 360); }
   startBtn.addEventListener('click', function (event) {
@@ -13080,6 +13097,9 @@ void main() {
   var fps = 60;
   var last = performance.now();
   var mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2, has: false };
+  var joystick = { active: false, pointerId: null, x: 0, y: 0, mag: 0 };
+  var joystickForward = new THREE.Vector3();
+  var joystickRight = new THREE.Vector3();
   var currentAim = new THREE.Vector3(0, 0, START.z - 8);
   var raycaster = new THREE.Raycaster();
   var groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.06);
@@ -13097,14 +13117,16 @@ void main() {
   function objectiveForState() {
     if (boss.state === 'active' || boss.state === 'intro') {
       objectiveEl.style.display = 'none';
-      hintEl.innerHTML = '<b>左键</b> 朝该方向闪避　·　<b>右键</b> 掷镖攻击巨眼　·　<b>长按</b> 蓄力';
+      hintEl.innerHTML = isCoarse
+        ? '<b>左下摇杆</b> 走位　·　<b>轻触地面</b> 闪避　·　<b>右下</b> 掷镖 / 长按蓄力'
+        : '<b>左键</b> 朝该方向闪避　·　<b>右键</b> 掷镖攻击巨眼　·　<b>长按</b> 蓄力';
     } else if (boss.state === 'dying' || phase === 'won') {
       objectiveEl.style.display = '';
       setObjective('<b>巨眼已碎</b>');
     } else {
       objectiveEl.style.display = '';
       setObjective('<b>循着古道</b>，穿过木桥');
-      hintEl.innerHTML = isCoarse ? '<b>轻触地面</b> 行走　·　<b>右下角</b> 掷镖 / 长按蓄力' : '<b>左键</b> 行走　·　<b>右键</b> 白玉飞镖　·　<b>长按右键</b> 4米范围三倍';
+      hintEl.innerHTML = isCoarse ? '<b>左下摇杆</b> 行走　·　<b>右下</b> 掷镖 / 长按蓄力' : '<b>左键</b> 行走　·　<b>右键</b> 白玉飞镖　·　<b>长按右键</b> 4米范围三倍';
     }
   }
 
@@ -13351,6 +13373,80 @@ void main() {
     cancelCharge();
     if (event) { event.preventDefault(); event.stopPropagation(); }
   });
+  // Bottom-left virtual joystick: default mobile direction control.
+  function resetJoystick() {
+    joystick.active = false;
+    joystick.pointerId = null;
+    joystick.x = 0;
+    joystick.y = 0;
+    joystick.mag = 0;
+    if (joystickKnob) joystickKnob.style.transform = 'translate(-50%,-50%)';
+    if (joystickBase) joystickBase.classList.remove('active');
+  }
+  function updateJoystickPointer(event) {
+    var rect = joystickBase.getBoundingClientRect();
+    if (!rect.width) return;
+    var cx = rect.left + rect.width * 0.5;
+    var cy = rect.top + rect.height * 0.5;
+    var radius = rect.width * 0.285;
+    var dx = (event.clientX - cx) / radius;
+    var dy = (event.clientY - cy) / radius;
+    var mag = Math.hypot(dx, dy);
+    if (mag > 1) { dx /= mag; dy /= mag; mag = 1; }
+    joystick.x = dx;
+    joystick.y = -dy;
+    joystick.mag = mag;
+    if (joystickKnob) {
+      joystickKnob.style.transform = 'translate(-50%,-50%) translate(' + (dx * radius).toFixed(1) + 'px,' + (dy * radius).toFixed(1) + 'px)';
+    }
+  }
+  function startJoystick(event) {
+    if (joystick.pointerId !== null) return;
+    if (cutscene.active) return;
+    if (phase !== 'playing' || boss.state === 'intro' || boss.state === 'dying') return;
+    event.preventDefault();
+    event.stopPropagation();
+    unlockAudio();
+    joystick.active = true;
+    joystick.pointerId = event.pointerId;
+    joystickBase.classList.add('active');
+    hero.path.length = 0;
+    clickMarker.visible = false;
+    updateJoystickPointer(event);
+    try { joystickBase.setPointerCapture(event.pointerId); } catch (e) {}
+  }
+  function moveJoystick(event) {
+    if (!joystick.active || event.pointerId !== joystick.pointerId) return;
+    event.preventDefault();
+    event.stopPropagation();
+    updateJoystickPointer(event);
+  }
+  function endJoystick(event) {
+    if (!joystick.active || (event && event.pointerId !== joystick.pointerId)) return;
+    if (event) { event.preventDefault(); event.stopPropagation(); }
+    resetJoystick();
+  }
+  function joystickWorldMove() {
+    if (!joystick.active || joystick.mag < 0.14) return null;
+    camera.getWorldDirection(joystickForward);
+    joystickForward.y = 0;
+    if (joystickForward.lengthSq() < 0.0001) return null;
+    joystickForward.normalize();
+    joystickRight.crossVectors(joystickForward, camera.up).normalize();
+    var wx = joystickForward.x * joystick.y + joystickRight.x * joystick.x;
+    var wz = joystickForward.z * joystick.y + joystickRight.z * joystick.x;
+    var len = Math.hypot(wx, wz);
+    if (len < 0.0001) return null;
+    return { x: wx / len * joystick.mag, z: wz / len * joystick.mag, mag: joystick.mag };
+  }
+  joystickBase.addEventListener('pointerdown', startJoystick);
+  joystickBase.addEventListener('pointermove', moveJoystick);
+  joystickBase.addEventListener('pointerup', endJoystick);
+  joystickBase.addEventListener('pointercancel', endJoystick);
+  joystickBase.addEventListener('lostpointercapture', endJoystick);
+  joystickBase.addEventListener('contextmenu', function (event) { event.preventDefault(); });
+  joystickBase.addEventListener('dragstart', function (event) { event.preventDefault(); });
+  window.addEventListener('blur', function () { resetJoystick(); });
 
   /* ================================================================
    * 11. DAMAGE & BOSS LOGIC
@@ -13791,6 +13887,8 @@ void main() {
     hideScreen();
     setHudVisible(true);
     touchAttack.style.visibility = '';
+    resetJoystick();
+    joystickBase.style.visibility = '';
     phase = 'playing';
     setWeather('clear', false);
     weather.autoEnabled = true;
@@ -13959,6 +14057,8 @@ void main() {
     var t = now / 1000;
     hero.invuln = Math.max(0, hero.invuln - dt);
     hero.dodgeCooldown = Math.max(0, hero.dodgeCooldown - dt);
+    var joyMove = (phase === 'playing' && !cutscene.active) ? joystickWorldMove() : null;
+    if (joystick.active) hero.path.length = 0;
     if (hero.dodgeTimer > 0) {
       hero.dodgeTimer -= dt;
       var dashSpeed = 24;
@@ -13971,6 +14071,26 @@ void main() {
         hero.z = clamp(hero.z, -3.2, 12.2);
       }
       if (Math.random() < 0.6) burst(hero.x, hero.y + 1, hero.z, '#d6fff1', 1, 0.3);
+    } else if (joyMove && boss.state !== 'intro' && boss.state !== 'dying') {
+      var joyStep = R.heroSpeed * joyMove.mag * dt;
+      var joyX = hero.x + joyMove.x * joyStep;
+      var joyZ = hero.z + joyMove.z * joyStep;
+      if (boss.state === 'active') {
+        hero.x = clamp(joyX, -12.1, 12.1);
+        hero.z = clamp(joyZ, -3.2, 12.2);
+      } else {
+        joyX = clamp(joyX, -HALF + 2, HALF - 2);
+        joyZ = clamp(joyZ, -HALF + 2, HALF - 2);
+        if (walkableAt(joyX, joyZ)) {
+          hero.x = joyX; hero.z = joyZ;
+        } else if (walkableAt(joyX, hero.z)) {
+          hero.x = joyX;
+        } else if (walkableAt(hero.x, joyZ)) {
+          hero.z = joyZ;
+        }
+      }
+      if (!hero.charging) hero.facing = angleLerp(hero.facing, Math.atan2(joyMove.x, joyMove.z), Math.min(1, dt * 14));
+      hero.speed = lerp(hero.speed, R.heroSpeed * joyMove.mag, Math.min(1, dt * 10));
     } else if (hero.path.length > 0 && phase === 'playing' && boss.state !== 'intro' && boss.state !== 'dying') {
       var target = hero.path[0];
       var dx = target.x - hero.x, dz = target.z - hero.z;
@@ -14027,7 +14147,7 @@ void main() {
     }
     if (boss.state === 'active') {
       // Face the eye when idle / charging.
-      if (hero.path.length === 0 && hero.dodgeTimer <= 0) {
+      if (hero.path.length === 0 && hero.dodgeTimer <= 0 && !joyMove) {
         var face = Math.atan2(boss.eyePos.x - hero.x, boss.eyePos.z - hero.z);
         hero.facing = angleLerp(hero.facing, face, Math.min(1, dt * 5));
       }
@@ -15484,6 +15604,10 @@ void main() {
     camera.updateProjectionMatrix();
   }
   window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', function () {
+    resetJoystick();
+    setTimeout(resize, 200);
+  });
   resize();
 
   var lastHudHearts = -1;
