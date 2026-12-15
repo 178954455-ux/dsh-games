@@ -3,7 +3,7 @@
   "version": 1,
   "name": "178954455-ux 的小游戏",
   "author": "178954455-ux",
-  "updatedAt": "2026-12-15T12:12:24.308Z",
+  "updatedAt": "2026-12-15T14:37:34.307Z",
   "games": [
     {
       "slug": "beacon-of-the-realm",
@@ -12,7 +12,7 @@
       "cover": "beacon-of-the-realm/cover.jpg",
       "dimension": "2d",
       "orientation": "landscape",
-      "publishedAt": "2026-12-15T12:12:24.308Z"
+      "publishedAt": "2026-12-15T14:37:34.307Z"
     },
     {
       "slug": "crane-guardian",
