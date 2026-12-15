@@ -6151,7 +6151,7 @@ void main() {
   var isCoarse = false;
   try { isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches; } catch (e) { isCoarse = false; }
   var controlData = isCoarse
-    ? [['左下摇杆', '控制行走方向'], ['右下 · 镖', '单点掷镖，长按蓄力'], ['穿过木桥', '林深处有巨眼']]
+    ? [['左下摇杆', '控制行走与出镖方向'], ['右下 · 镖', '朝角色朝向掷镖，长按蓄力'], ['穿过木桥', '林深处有巨眼']]
     : [['左键地面', '仙鹤会走过去'], ['右键', '左翅挥出白玉飞镖'], ['长按右键', '蓄力 · 4米范围三倍威力'], ['Boss 战', '左键闪避巨眼的火力']];
   function setControls(data) {
     controlsEl.innerHTML = '';
@@ -6175,7 +6175,7 @@ void main() {
       titleH.innerHTML = '鹤隐<span class="thin">林间</span>';
       screenDesc.textContent = '雾林、旧木桥与茅草村舍之间，一只戴斗笠的仙鹤守着这条古道。气候在光和雨之间流转，而桥那头的林深处，有一只不肯闭上的巨眼。';
       startBtn.textContent = '踏 入 林 间';
-      screenFoot.textContent = isCoarse ? '720m × 720m 雾林 · 左下摇杆行走 · 右下掷镖 · 右上角切换天气' : '720m × 720m 雾林 · 左键行走 · 右键掷镖 · 右上角切换天气';
+      screenFoot.textContent = isCoarse ? '720m × 720m 雾林 · 左下摇杆控制方向 · 右下掷镖 · 右上角切换天气' : '720m × 720m 雾林 · 左键行走 · 右键掷镖 · 右上角切换天气';
       screenDesc.style.marginTop = '0';
     } else if (win) {
       kicker.textContent = '封 印 达 成';
@@ -12651,7 +12651,7 @@ void main() {
     }
     return group;
   }
-  function spawnDart(charged, aimPoint, bossTarget) {
+  function spawnDart(charged, aimPoint, bossTarget, straight) {
     var damage = charged ? R.chargeDamage : R.dartDamage;
     var fwdX = Math.sin(hero.facing), fwdZ = Math.cos(hero.facing);
     var leftX = -Math.cos(hero.facing), leftZ = Math.sin(hero.facing);
@@ -12662,7 +12662,8 @@ void main() {
     );
     var dir = new THREE.Vector3();
     var target3;
-    if (bossTarget && boss.state === 'active') {
+    var activeBoss = bossTarget && boss.state === 'active';
+    if (activeBoss && !straight) {
       target3 = boss.eyePos.clone();
       target3.y += 0.2;
     } else {
@@ -12676,11 +12677,11 @@ void main() {
     scene.add(visual);
     var dart = {
       visual: visual, x: start.x, y: start.y, z: start.z, dir: dir,
-      speed: bossTarget ? 31 : 30, life: bossTarget ? 2.4 : 1.7,
-      charged: charged, damage: damage, boss: !!bossTarget,
+      speed: activeBoss ? 31 : 30, life: activeBoss ? 2.4 : 1.7,
+      charged: charged, damage: damage, boss: !!activeBoss,
       trailTick: 0,
-      targetX: (!bossTarget && charged) ? aimPoint.x : null,
-      targetZ: (!bossTarget && charged) ? aimPoint.z : null
+      targetX: (!activeBoss && charged) ? aimPoint.x : null,
+      targetZ: (!activeBoss && charged) ? aimPoint.z : null
     };
     darts.push(dart);
     playDartSound(charged);
@@ -13118,7 +13119,7 @@ void main() {
     if (boss.state === 'active' || boss.state === 'intro') {
       objectiveEl.style.display = 'none';
       hintEl.innerHTML = isCoarse
-        ? '<b>左下摇杆</b> 走位　·　<b>轻触地面</b> 闪避　·　<b>右下</b> 掷镖 / 长按蓄力'
+        ? '<b>左下摇杆</b> 走位/瞄准　·　<b>轻触地面</b> 闪避　·　<b>右下</b> 掷镖'
         : '<b>左键</b> 朝该方向闪避　·　<b>右键</b> 掷镖攻击巨眼　·　<b>长按</b> 蓄力';
     } else if (boss.state === 'dying' || phase === 'won') {
       objectiveEl.style.display = '';
@@ -13126,7 +13127,7 @@ void main() {
     } else {
       objectiveEl.style.display = '';
       setObjective('<b>循着古道</b>，穿过木桥');
-      hintEl.innerHTML = isCoarse ? '<b>左下摇杆</b> 行走　·　<b>右下</b> 掷镖 / 长按蓄力' : '<b>左键</b> 行走　·　<b>右键</b> 白玉飞镖　·　<b>长按右键</b> 4米范围三倍';
+      hintEl.innerHTML = isCoarse ? '<b>左下摇杆</b> 行走/瞄准　·　<b>右下</b> 掷镖 / 长按蓄力' : '<b>左键</b> 行走　·　<b>右键</b> 白玉飞镖　·　<b>长按右键</b> 4米范围三倍';
     }
   }
 
@@ -13185,7 +13186,18 @@ void main() {
     aimMarker.material.opacity = hero.charging ? 0.68 : 0;
     aimMarker.visible = hero.charging;
   }
-  function beginCharge(clientX, clientY) {
+  function aimAlongFacing() {
+    var fx = Math.sin(hero.facing), fz = Math.cos(hero.facing);
+    currentAim.set(
+      clamp(hero.x + fx * 14, -HALF + 2, HALF - 2),
+      hero.y + 2.3,
+      clamp(hero.z + fz * 14, -HALF + 2, HALF - 2)
+    );
+    aimMarker.position.set(currentAim.x, groundHeightAt(currentAim.x, currentAim.z) + 0.06, currentAim.z);
+    aimMarker.material.opacity = hero.charging ? 0.68 : 0;
+    aimMarker.visible = hero.charging;
+  }
+  function beginCharge(clientX, clientY, mode) {
     if (cutscene.active) return;
     if (phase !== 'playing' || boss.state === 'intro' || boss.state === 'dying') return;
     if (hero.charging) return;
@@ -13195,7 +13207,10 @@ void main() {
     hero.chargeStart = performance.now();
     hero.model.charge.visible = true;
     hero.model.charge.material.opacity = 1;
-    if (clientX != null && clientY != null) {
+    hero.chargeAimMode = mode || (clientX != null && clientY != null ? 'pointer' : 'auto');
+    if (mode === 'facing') {
+      aimAlongFacing();
+    } else if (clientX != null && clientY != null) {
       mouse.x = clientX; mouse.y = clientY; mouse.has = true;
       aimAtPointer(clientX, clientY);
     } else {
@@ -13234,8 +13249,25 @@ void main() {
     hero.model.charge.visible = false;
     aimMarker.visible = false;
     hero.attackAnim = 0.34;
+    var aimMode = hero.chargeAimMode;
+    hero.chargeAimMode = null;
     var bossTarget = boss.state === 'active';
-    if (bossTarget) {
+    if (aimMode === 'facing') {
+      if (bossTarget) {
+        var toEye = Math.atan2(boss.eyePos.x - hero.x, boss.eyePos.z - hero.z);
+        var faceDiff = Math.abs(Math.atan2(Math.sin(hero.facing - toEye), Math.cos(hero.facing - toEye)));
+        if (faceDiff < 0.24) {
+          hero.facing = toEye;
+          spawnDart(charged, { x: boss.eyePos.x, z: boss.eyePos.z }, true, false);
+        } else {
+          var bfx = Math.sin(hero.facing), bfz = Math.cos(hero.facing);
+          spawnDart(charged, { x: hero.x + bfx * 14, z: hero.z + bfz * 14 }, true, true);
+        }
+      } else {
+        var ffx = Math.sin(hero.facing), ffz = Math.cos(hero.facing);
+        spawnDart(charged, { x: hero.x + ffx * 14, z: hero.z + ffz * 14 }, false, true);
+      }
+    } else if (bossTarget) {
       hero.facing = Math.atan2(boss.eyePos.x - hero.x, boss.eyePos.z - hero.z);
       spawnDart(charged, { x: boss.eyePos.x, y: boss.eyePos.y, z: boss.eyePos.z }, true);
     } else {
@@ -13250,6 +13282,7 @@ void main() {
   function cancelCharge() {
     if (!hero.charging) return;
     hero.charging = false;
+    hero.chargeAimMode = null;
     hero.charge = 0;
     hero.model.charge.visible = false;
     aimMarker.visible = false;
@@ -13334,7 +13367,7 @@ void main() {
   canvas.addEventListener('pointermove', function (event) {
     if (cutscene.active) return;
     mouse.x = event.clientX; mouse.y = event.clientY; mouse.has = true;
-    if (hero.charging) aimAtPointer(event.clientX, event.clientY);
+    if (hero.charging && hero.chargeAimMode !== 'facing') aimAtPointer(event.clientX, event.clientY);
     else {
       var p = screenToGround(event.clientX, event.clientY);
       if (p) {
@@ -13357,7 +13390,7 @@ void main() {
   touchAttack.addEventListener('pointerdown', function (event) {
     event.preventDefault(); event.stopPropagation();
     if (cutscene.active) return;
-    beginCharge(null, null);
+    beginCharge(null, null, 'facing');
     touchAttack.classList.add('charging');
     try { touchAttack.setPointerCapture(event.pointerId); } catch (e) {}
   });
@@ -14058,6 +14091,7 @@ void main() {
     hero.invuln = Math.max(0, hero.invuln - dt);
     hero.dodgeCooldown = Math.max(0, hero.dodgeCooldown - dt);
     var joyMove = (phase === 'playing' && !cutscene.active) ? joystickWorldMove() : null;
+    var facingCharge = hero.charging && hero.chargeAimMode === 'facing';
     if (joystick.active) hero.path.length = 0;
     if (hero.dodgeTimer > 0) {
       hero.dodgeTimer -= dt;
@@ -14089,7 +14123,7 @@ void main() {
           hero.z = joyZ;
         }
       }
-      if (!hero.charging) hero.facing = angleLerp(hero.facing, Math.atan2(joyMove.x, joyMove.z), Math.min(1, dt * 14));
+      if (!hero.charging || facingCharge) hero.facing = angleLerp(hero.facing, Math.atan2(joyMove.x, joyMove.z), Math.min(1, dt * 14));
       hero.speed = lerp(hero.speed, R.heroSpeed * joyMove.mag, Math.min(1, dt * 10));
     } else if (hero.path.length > 0 && phase === 'playing' && boss.state !== 'intro' && boss.state !== 'dying') {
       var target = hero.path[0];
@@ -14110,7 +14144,7 @@ void main() {
           var rebuilt = buildPathTo(final.x, final.z);
           hero.path = rebuilt ? rebuilt.path : [];
         }
-        if (!hero.charging) hero.facing = angleLerp(hero.facing, Math.atan2(dx, dz), Math.min(1, dt * 12));
+        if (!hero.charging || facingCharge) hero.facing = angleLerp(hero.facing, Math.atan2(dx, dz), Math.min(1, dt * 12));
         hero.speed = lerp(hero.speed, R.heroSpeed, Math.min(1, dt * 10));
       }
     } else {
@@ -14147,14 +14181,15 @@ void main() {
     }
     if (boss.state === 'active') {
       // Face the eye when idle / charging.
-      if (hero.path.length === 0 && hero.dodgeTimer <= 0 && !joyMove) {
+      if (hero.path.length === 0 && hero.dodgeTimer <= 0 && !joyMove && !facingCharge) {
         var face = Math.atan2(boss.eyePos.x - hero.x, boss.eyePos.z - hero.z);
         hero.facing = angleLerp(hero.facing, face, Math.min(1, dt * 5));
       }
-      if (hero.charging) {
+      if (hero.charging && !facingCharge) {
         hero.facing = angleLerp(hero.facing, Math.atan2(boss.eyePos.x - hero.x, boss.eyePos.z - hero.z), Math.min(1, dt * 9));
       }
     }
+    if (facingCharge) aimAlongFacing();
     // ground and position
     var gy = groundHeightAt(hero.x, hero.z);
     heroGroundY = lerp(heroGroundY, gy, Math.min(1, dt * 14));
