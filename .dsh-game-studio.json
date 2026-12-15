@@ -10,6 +10,15 @@
       "dimension": "3d",
       "orientation": "landscape",
       "cover": "crane-guardian/cover.jpg"
+    },
+    "beacon-of-the-realm": {
+      "title": "烽火照山河 · 战国",
+      "source": "c847835883ab505d",
+      "publishedAt": "2026-12-15T12:12:24.308Z",
+      "buildId": "0c79a6bc7a64",
+      "dimension": "2d",
+      "orientation": "landscape",
+      "cover": "beacon-of-the-realm/cover.jpg"
     }
   },
   "wall": null
