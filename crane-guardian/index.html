@@ -13186,7 +13186,27 @@ void main() {
     aimMarker.material.opacity = hero.charging ? 0.68 : 0;
     aimMarker.visible = hero.charging;
   }
+  function nearestCloseWolf(maxDist) {
+    if (boss.state === 'active' || boss.state === 'intro' || boss.state === 'dying' || boss.root.visible) return null;
+    var best = null, bestD = maxDist;
+    for (var i = 0; i < wolves.length; i++) {
+      var w = wolves[i];
+      if (!w.alive || w.fled) continue;
+      var d = dist2(hero.x, hero.z, w.x, w.z);
+      if (d < bestD) { bestD = d; best = w; }
+    }
+    return best;
+  }
   function aimAlongFacing() {
+    var closeWolf = nearestCloseWolf(3.4);
+    if (closeWolf) {
+      hero.facing = Math.atan2(closeWolf.x - hero.x, closeWolf.z - hero.z);
+      currentAim.set(closeWolf.x, hero.y + 2.4, closeWolf.z);
+      aimMarker.position.set(closeWolf.x, groundHeightAt(closeWolf.x, closeWolf.z) + 0.06, closeWolf.z);
+      aimMarker.material.opacity = hero.charging ? 0.68 : 0;
+      aimMarker.visible = hero.charging;
+      return;
+    }
     var fx = Math.sin(hero.facing), fz = Math.cos(hero.facing);
     currentAim.set(
       clamp(hero.x + fx * 14, -HALF + 2, HALF - 2),
@@ -13253,7 +13273,11 @@ void main() {
     hero.chargeAimMode = null;
     var bossTarget = boss.state === 'active';
     if (aimMode === 'facing') {
-      if (bossTarget) {
+      var closeWolf = bossTarget ? null : nearestCloseWolf(3.4);
+      if (closeWolf) {
+        hero.facing = Math.atan2(closeWolf.x - hero.x, closeWolf.z - hero.z);
+        spawnDart(charged, { x: closeWolf.x, z: closeWolf.z }, false, true);
+      } else if (bossTarget) {
         var toEye = Math.atan2(boss.eyePos.x - hero.x, boss.eyePos.z - hero.z);
         var faceDiff = Math.abs(Math.atan2(Math.sin(hero.facing - toEye), Math.cos(hero.facing - toEye)));
         if (faceDiff < 0.24) {
